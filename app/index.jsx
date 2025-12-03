@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function App() {
-    
+    const [isInputVisible, setIsInputVisible] = useState(false);
+    const [text, setText] = useState('');
+    const [isInputVisible2, setIsInputVisible2] = useState(false);
+    const [text2, setText2] = useState('');
+
     // Состояние для текущей даты
     const [currentDate, setCurrentDate] = useState(new Date());
     
@@ -27,11 +31,11 @@ export default function App() {
     let proteinMax = 152;
     let proteinPercent = (proteinCurrent / proteinMax) * 100 + '%';
 
-    let fatCurrent = 28;
-    let fatMax = 87;
+    let fatCurrent = 50;
+    let fatMax = 70;
     let fatPercent = (fatCurrent / fatMax) * 100 + '%';
 
-    let carbCurrent = 156;
+    let carbCurrent = 250;
     let carbMax = 386;
     let carbPercent = (carbCurrent / carbMax) * 100 + '%';
   
@@ -105,9 +109,6 @@ export default function App() {
         
 
 
-
-
-
         <TouchableOpacity 
         style={styles.mainButton1}
         onPress={() => console.log('keyyyyyy')}
@@ -117,16 +118,63 @@ export default function App() {
                 style={styles.buttonImage}
             />
         </TouchableOpacity>
+        {isInputVisible2 && (
+            <View style={styles.blockInputAi}>
+                <TouchableOpacity
+                style={styles.CancelButtonAI}
+                onPress={() => setIsInputVisible2(!isInputVisible2)}>
+                
+                </TouchableOpacity>
+                <TextInput
+                style={styles.inputAi}
+                placeholder="Введите текст..."
+                value={text2}
+                onChangeText={setText2}
+                autoFocus={true}
+                placeholderTextColor="#999"
+                />
+                <TouchableOpacity
+                style={styles.SubmitButtonAI}
+                onPress={console.log("submit")}>
+                
+                </TouchableOpacity>
+            </View>
+            
+        )}
+
 
         <TouchableOpacity 
         style={styles.mainButton2}
-        onPress={() => console.log('iiiiiiiiiiiiii')}
+        onPress={() => setIsInputVisible(!isInputVisible)}
         >
             <Image
                 source={require('../assets/ai.png')}
                 style={styles.buttonImage}
             />
-        </TouchableOpacity>     
+        </TouchableOpacity> 
+        {isInputVisible && (
+            <View style={styles.blockInputAi}>
+                <TouchableOpacity
+                style={styles.CancelButtonAI}
+                onPress={() => setIsInputVisible(!isInputVisible)}>
+                
+                </TouchableOpacity>
+                <TextInput
+                style={styles.inputAi}
+                placeholder="Введите текст..."
+                value={text}
+                onChangeText={setText}
+                autoFocus={true}
+                placeholderTextColor="#999"
+                />
+                <TouchableOpacity
+                style={styles.SubmitButtonAI}
+                onPress={console.log("submit")}>
+                
+                </TouchableOpacity>
+            </View>
+            
+        )}
     </View>
   );
 }
@@ -139,10 +187,47 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
+  SubmitButtonAI: {
+    backgroundColor: "green",
+    position: "absolute",
+    width: "30%",
+    height: "20%",
+    bottom: "6%",
+    right: "10%",
+    borderRadius: "30%"
+  },
+  CancelButtonAI: {
+    backgroundColor: "red",
+    position: "absolute",
+    top: "2%",
+    right: "3%",
+    width: "15%",
+    height: "10%",
+    borderRadius: "10%",
+  },
+  blockInputAi: {
+    position: "absolute",
+    width: '90%',
+    justifyContent: 'center', 
+    height: '40%',
+    borderWidth: 2,
+    backgroundColor: '#868686ff',
+    top: "6%",
+    height: "86%",
+  },
+  inputAi: {
+    position: "absolute",
+    top: "15%",
+    width: "80%",
+    height: "10%",
+    alignSelf: "center",
+    backgroundColor: '#e0e0e0ff',
+    fontSize: "200%",
+  },
   Arrows: {
     flexDirection: 'row',
     justifyContent: 'center', 
-    gap: '40%', 
+    gap: '40%',
   },
   infoBar:
   {
@@ -193,7 +278,7 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     position: 'absolute',
-    top: 80,
+    top: "3%",
     justifyContent: 'center',
     alignItems: 'center',
     borderColor: 'black',
